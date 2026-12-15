@@ -1,0 +1,7 @@
+# Desktop bridge
+
+`engineering_intent_bridge.py --cli /absolute/solidcraft-cli --connect 127.0.0.1:7878` connects explicitly to the app control address. It does not fall back to headless; an unavailable app or a non-app version response aborts initialization. `--design` is deliberately incompatible with `--connect`: open the design in the app and connect to the visible document. The pinned document ID is carried as the top-level selector on relevant MCP tool calls. Before ordinary actions the bridge checks `document.list` for a matching active tab and an uncovered design, then reads the pinned revision. `{"action":"session_info"}` reports the pinned and currently visible IDs, revision, and `visible_match`.
+
+The version/commit are app-reported and do not identify uncommitted source. The view can change between checks and a call; selector scoping does not prove a rendered frame stayed visible, nor guarantee compare-and-swap semantics for all general batches. Model-aware engineering tools still receive their document and revision. A lost response requires inspection before retrying.
+
+Tests: `PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning test_desktop_connect.py` uses `fake_cli.py` to validate handshake, connection refusal, and visible-tab mismatch. Existing bridge tests and a real headless 72-edge fixture also pass. A real desktop endpoint has not been found or tested; fake tests do not establish GUI integration.

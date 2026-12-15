@@ -1,0 +1,2041 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "Span",
+        "expression": "440 mm",
+        "unit": "mm",
+        "comment": "Prototype frame span; changes base, crossbeam, column spacing and guide rail length."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "Height",
+        "expression": "330 mm",
+        "unit": "mm",
+        "comment": "Prototype overall height; changes uprights, crossbeam and guide rail height."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "Depth",
+        "expression": "180 mm",
+        "unit": "mm",
+        "comment": "Prototype base depth; changes base and frame member depth."
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "XPos",
+        "expression": "0 mm",
+        "unit": "mm",
+        "comment": "X-axis saddle centre. Current geometric stop limits are \u00b1(Span/2 \u2212 88 mm); no drive or automatic limit enforcement is modeled."
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "Span",
+        "width": "Depth",
+        "height": 24,
+        "center": [
+          0,
+          0,
+          12
+        ],
+        "body_name": "Base plate"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 30,
+        "width": "Depth - 60 mm",
+        "height": "Height - 54 mm",
+        "center": [
+          "-Span/2 + 30 mm",
+          0,
+          "(Height - 6 mm)/2"
+        ],
+        "body_name": "Left upright"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 30,
+        "width": "Depth - 60 mm",
+        "height": "Height - 54 mm",
+        "center": [
+          "Span/2 - 30 mm",
+          0,
+          "(Height - 6 mm)/2"
+        ],
+        "body_name": "Right upright"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.1,
+        "height": 30,
+        "base": [
+          "-Span/2 + 15 mm",
+          -25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Lower guide bore Left upright"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.1,
+        "height": 30,
+        "base": [
+          "-Span/2 + 15 mm",
+          25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Upper guide bore Left upright"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.1,
+        "height": 30,
+        "base": [
+          "Span/2 - 45 mm",
+          -25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Right upright"
+        ],
+        "name": "Lower guide bore Right upright"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.1,
+        "height": 30,
+        "base": [
+          "Span/2 - 45 mm",
+          25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Right upright"
+        ],
+        "name": "Upper guide bore Right upright"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "Span",
+        "width": "Depth - 60 mm",
+        "height": 30,
+        "center": [
+          0,
+          0,
+          "Height - 15 mm"
+        ],
+        "body_name": "Portal crossbeam"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 12,
+        "height": 240,
+        "base": [
+          0,
+          0,
+          24
+        ],
+        "body_name": "Z spindle shaft"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 28,
+        "height": 32,
+        "base": [
+          0,
+          0,
+          36
+        ],
+        "body_name": "Lower spindle bearing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 12.3,
+        "height": 32,
+        "base": [
+          0,
+          0,
+          36
+        ],
+        "operation": "cut",
+        "targets": [
+          "Lower spindle bearing"
+        ],
+        "name": "Lower bearing bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 28,
+        "height": 32,
+        "base": [
+          0,
+          0,
+          216
+        ],
+        "body_name": "Upper spindle bearing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 12.3,
+        "height": 32,
+        "base": [
+          0,
+          0,
+          216
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upper spindle bearing"
+        ],
+        "name": "Upper bearing bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10,
+        "height": "Span - 50 mm",
+        "base": [
+          "-Span/2 + 25 mm",
+          -25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "body_name": "Lower guide rail"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10,
+        "height": "Span - 50 mm",
+        "base": [
+          "-Span/2 + 25 mm",
+          25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "body_name": "Upper guide rail"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 24,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Base plate"
+        ],
+        "name": "LA base through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": "Height - 54 mm",
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "LA upright through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 30,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          "Height - 30 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Portal crossbeam"
+        ],
+        "name": "LA crossbeam through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4,
+        "height": "Height + 10 mm",
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          0
+        ],
+        "body_name": "Upright through-bolt LA",
+        "name": "LA bolt shank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 6.5,
+        "height": 6,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          -6
+        ],
+        "operation": "join",
+        "targets": [
+          "Upright through-bolt LA"
+        ],
+        "name": "LA socket head"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3,
+        "height": 3,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          -6
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright through-bolt LA"
+        ],
+        "name": "LA socket recess"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 9,
+        "height": 2,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          "Height"
+        ],
+        "body_name": "Upright bolt washer LA",
+        "name": "LA washer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 2,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          "Height"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright bolt washer LA"
+        ],
+        "name": "LA washer bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 8,
+        "height": 8,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          "Height + 2 mm"
+        ],
+        "body_name": "Upright round nut LA",
+        "name": "LA round nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 8,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          "Height + 2 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright round nut LA"
+        ],
+        "name": "LA nut bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 24,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Base plate"
+        ],
+        "name": "LB base through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": "Height - 54 mm",
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "LB upright through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 30,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          "Height - 30 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Portal crossbeam"
+        ],
+        "name": "LB crossbeam through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4,
+        "height": "Height + 10 mm",
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          0
+        ],
+        "body_name": "Upright through-bolt LB",
+        "name": "LB bolt shank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 6.5,
+        "height": 6,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          -6
+        ],
+        "operation": "join",
+        "targets": [
+          "Upright through-bolt LB"
+        ],
+        "name": "LB socket head"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3,
+        "height": 3,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          -6
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright through-bolt LB"
+        ],
+        "name": "LB socket recess"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 9,
+        "height": 2,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          "Height"
+        ],
+        "body_name": "Upright bolt washer LB",
+        "name": "LB washer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 2,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          "Height"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright bolt washer LB"
+        ],
+        "name": "LB washer bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 8,
+        "height": 8,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          "Height + 2 mm"
+        ],
+        "body_name": "Upright round nut LB",
+        "name": "LB round nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 8,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          "Height + 2 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright round nut LB"
+        ],
+        "name": "LB nut bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 24,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Base plate"
+        ],
+        "name": "RA base through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": "Height - 54 mm",
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Right upright"
+        ],
+        "name": "RA upright through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 30,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          "Height - 30 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Portal crossbeam"
+        ],
+        "name": "RA crossbeam through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4,
+        "height": "Height + 10 mm",
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          0
+        ],
+        "body_name": "Upright through-bolt RA",
+        "name": "RA bolt shank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 6.5,
+        "height": 6,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          -6
+        ],
+        "operation": "join",
+        "targets": [
+          "Upright through-bolt RA"
+        ],
+        "name": "RA socket head"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3,
+        "height": 3,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          -6
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright through-bolt RA"
+        ],
+        "name": "RA socket recess"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 9,
+        "height": 2,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          "Height"
+        ],
+        "body_name": "Upright bolt washer RA",
+        "name": "RA washer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 2,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          "Height"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright bolt washer RA"
+        ],
+        "name": "RA washer bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 8,
+        "height": 8,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          "Height + 2 mm"
+        ],
+        "body_name": "Upright round nut RA",
+        "name": "RA round nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 8,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          "Height + 2 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright round nut RA"
+        ],
+        "name": "RA nut bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 24,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Base plate"
+        ],
+        "name": "RB base through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": "Height - 54 mm",
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Right upright"
+        ],
+        "name": "RB upright through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 30,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          "Height - 30 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Portal crossbeam"
+        ],
+        "name": "RB crossbeam through clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4,
+        "height": "Height + 10 mm",
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          0
+        ],
+        "body_name": "Upright through-bolt RB",
+        "name": "RB bolt shank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 6.5,
+        "height": 6,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          -6
+        ],
+        "operation": "join",
+        "targets": [
+          "Upright through-bolt RB"
+        ],
+        "name": "RB socket head"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3,
+        "height": 3,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          -6
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright through-bolt RB"
+        ],
+        "name": "RB socket recess"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 9,
+        "height": 2,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          "Height"
+        ],
+        "body_name": "Upright bolt washer RB",
+        "name": "RB washer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 2,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          "Height"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright bolt washer RB"
+        ],
+        "name": "RB washer bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 8,
+        "height": 8,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          "Height + 2 mm"
+        ],
+        "body_name": "Upright round nut RB",
+        "name": "RB round nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 8,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          "Height + 2 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Upright round nut RB"
+        ],
+        "name": "RB nut bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 64,
+        "height": 12,
+        "base": [
+          0,
+          0,
+          24
+        ],
+        "body_name": "Lower bearing housing",
+        "name": "Lower bearing housing flange"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 42,
+        "height": 32,
+        "base": [
+          0,
+          0,
+          36
+        ],
+        "operation": "join",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "Lower bearing housing sleeve"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 28.2,
+        "height": 32,
+        "base": [
+          0,
+          0,
+          36
+        ],
+        "operation": "cut",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "Lower bearing OD seat"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 12.3,
+        "height": 12,
+        "base": [
+          0,
+          0,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "Lower pedestal shaft clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 42,
+        "height": 6,
+        "base": [
+          0,
+          0,
+          68
+        ],
+        "operation": "join",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "Lower bearing retainer blank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 26.5,
+        "height": 6,
+        "base": [
+          0,
+          0,
+          68
+        ],
+        "operation": "cut",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "Lower bearing retainer opening"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 24,
+        "base": [
+          -36.5,
+          -36.5,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Base plate"
+        ],
+        "name": "P00 pedestal base clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 12,
+        "base": [
+          -36.5,
+          -36.5,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "P00 pedestal flange clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4,
+        "height": 46,
+        "base": [
+          -36.5,
+          -36.5,
+          0
+        ],
+        "body_name": "Pedestal through-bolt P00",
+        "name": "P00 pedestal bolt shank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 6.5,
+        "height": 6,
+        "base": [
+          -36.5,
+          -36.5,
+          -6
+        ],
+        "operation": "join",
+        "targets": [
+          "Pedestal through-bolt P00"
+        ],
+        "name": "P00 pedestal socket head"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3,
+        "height": 3,
+        "base": [
+          -36.5,
+          -36.5,
+          -6
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal through-bolt P00"
+        ],
+        "name": "P00 pedestal socket recess"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 9,
+        "height": 2,
+        "base": [
+          -36.5,
+          -36.5,
+          36
+        ],
+        "body_name": "Pedestal washer P00",
+        "name": "P00 pedestal washer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 2,
+        "base": [
+          -36.5,
+          -36.5,
+          36
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal washer P00"
+        ],
+        "name": "P00 pedestal washer bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 8,
+        "height": 8,
+        "base": [
+          -36.5,
+          -36.5,
+          38
+        ],
+        "body_name": "Pedestal round nut P00",
+        "name": "P00 pedestal nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 8,
+        "base": [
+          -36.5,
+          -36.5,
+          38
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal round nut P00"
+        ],
+        "name": "P00 pedestal nut bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 24,
+        "base": [
+          -36.5,
+          36.5,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Base plate"
+        ],
+        "name": "P01 pedestal base clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 12,
+        "base": [
+          -36.5,
+          36.5,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "P01 pedestal flange clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4,
+        "height": 46,
+        "base": [
+          -36.5,
+          36.5,
+          0
+        ],
+        "body_name": "Pedestal through-bolt P01",
+        "name": "P01 pedestal bolt shank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 6.5,
+        "height": 6,
+        "base": [
+          -36.5,
+          36.5,
+          -6
+        ],
+        "operation": "join",
+        "targets": [
+          "Pedestal through-bolt P01"
+        ],
+        "name": "P01 pedestal socket head"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3,
+        "height": 3,
+        "base": [
+          -36.5,
+          36.5,
+          -6
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal through-bolt P01"
+        ],
+        "name": "P01 pedestal socket recess"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 9,
+        "height": 2,
+        "base": [
+          -36.5,
+          36.5,
+          36
+        ],
+        "body_name": "Pedestal washer P01",
+        "name": "P01 pedestal washer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 2,
+        "base": [
+          -36.5,
+          36.5,
+          36
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal washer P01"
+        ],
+        "name": "P01 pedestal washer bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 8,
+        "height": 8,
+        "base": [
+          -36.5,
+          36.5,
+          38
+        ],
+        "body_name": "Pedestal round nut P01",
+        "name": "P01 pedestal nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 8,
+        "base": [
+          -36.5,
+          36.5,
+          38
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal round nut P01"
+        ],
+        "name": "P01 pedestal nut bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 24,
+        "base": [
+          36.5,
+          -36.5,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Base plate"
+        ],
+        "name": "P10 pedestal base clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 12,
+        "base": [
+          36.5,
+          -36.5,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "P10 pedestal flange clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4,
+        "height": 46,
+        "base": [
+          36.5,
+          -36.5,
+          0
+        ],
+        "body_name": "Pedestal through-bolt P10",
+        "name": "P10 pedestal bolt shank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 6.5,
+        "height": 6,
+        "base": [
+          36.5,
+          -36.5,
+          -6
+        ],
+        "operation": "join",
+        "targets": [
+          "Pedestal through-bolt P10"
+        ],
+        "name": "P10 pedestal socket head"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3,
+        "height": 3,
+        "base": [
+          36.5,
+          -36.5,
+          -6
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal through-bolt P10"
+        ],
+        "name": "P10 pedestal socket recess"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 9,
+        "height": 2,
+        "base": [
+          36.5,
+          -36.5,
+          36
+        ],
+        "body_name": "Pedestal washer P10",
+        "name": "P10 pedestal washer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 2,
+        "base": [
+          36.5,
+          -36.5,
+          36
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal washer P10"
+        ],
+        "name": "P10 pedestal washer bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 8,
+        "height": 8,
+        "base": [
+          36.5,
+          -36.5,
+          38
+        ],
+        "body_name": "Pedestal round nut P10",
+        "name": "P10 pedestal nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 8,
+        "base": [
+          36.5,
+          -36.5,
+          38
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal round nut P10"
+        ],
+        "name": "P10 pedestal nut bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 24,
+        "base": [
+          36.5,
+          36.5,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Base plate"
+        ],
+        "name": "P11 pedestal base clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 12,
+        "base": [
+          36.5,
+          36.5,
+          24
+        ],
+        "operation": "cut",
+        "targets": [
+          "Lower bearing housing"
+        ],
+        "name": "P11 pedestal flange clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4,
+        "height": 46,
+        "base": [
+          36.5,
+          36.5,
+          0
+        ],
+        "body_name": "Pedestal through-bolt P11",
+        "name": "P11 pedestal bolt shank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 6.5,
+        "height": 6,
+        "base": [
+          36.5,
+          36.5,
+          -6
+        ],
+        "operation": "join",
+        "targets": [
+          "Pedestal through-bolt P11"
+        ],
+        "name": "P11 pedestal socket head"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3,
+        "height": 3,
+        "base": [
+          36.5,
+          36.5,
+          -6
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal through-bolt P11"
+        ],
+        "name": "P11 pedestal socket recess"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 9,
+        "height": 2,
+        "base": [
+          36.5,
+          36.5,
+          36
+        ],
+        "body_name": "Pedestal washer P11",
+        "name": "P11 pedestal washer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 2,
+        "base": [
+          36.5,
+          36.5,
+          36
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal washer P11"
+        ],
+        "name": "P11 pedestal washer bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 8,
+        "height": 8,
+        "base": [
+          36.5,
+          36.5,
+          38
+        ],
+        "body_name": "Pedestal round nut P11",
+        "name": "P11 pedestal nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 8,
+        "base": [
+          36.5,
+          36.5,
+          38
+        ],
+        "operation": "cut",
+        "targets": [
+          "Pedestal round nut P11"
+        ],
+        "name": "P11 pedestal nut bore"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "Span - 30 mm",
+        "width": "Depth - 60 mm",
+        "height": 16,
+        "center": [
+          0,
+          0,
+          208
+        ],
+        "operation": "join",
+        "targets": [
+          "Left upright",
+          "Right upright"
+        ],
+        "name": "Upper bearing bridge"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 12.3,
+        "height": 16,
+        "base": [
+          0,
+          0,
+          200
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Upper bridge spindle opening"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 42,
+        "height": 32,
+        "base": [
+          0,
+          0,
+          216
+        ],
+        "operation": "join",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Upper bearing housing sleeve"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 28.2,
+        "height": 32,
+        "base": [
+          0,
+          0,
+          216
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Upper bearing OD seat"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 42,
+        "height": 6,
+        "base": [
+          0,
+          0,
+          248
+        ],
+        "operation": "join",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Upper bearing retainer blank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 26.5,
+        "height": 6,
+        "base": [
+          0,
+          0,
+          248
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Upper bearing retainer opening"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 16,
+        "base": [
+          "-Span/2 + 30 mm",
+          -45,
+          200
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Bridge fastener relief LA"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 16,
+        "base": [
+          "-Span/2 + 30 mm",
+          45,
+          200
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Bridge fastener relief LB"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 16,
+        "base": [
+          "Span/2 - 30 mm",
+          -45,
+          200
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Bridge fastener relief RA"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 4.25,
+        "height": 16,
+        "base": [
+          "Span/2 - 30 mm",
+          45,
+          200
+        ],
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Bridge fastener relief RB"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 16,
+        "height": 8.1,
+        "base": [
+          "-Span/2 + 44.9 mm",
+          -25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "join",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Left X stop 1 boss"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.2,
+        "height": 8.1,
+        "base": [
+          "-Span/2 + 44.9 mm",
+          -25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Left X stop 1 rail clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 16,
+        "height": 8.1,
+        "base": [
+          "-Span/2 + 44.9 mm",
+          25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "join",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Left X stop 2 boss"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.2,
+        "height": 8.1,
+        "base": [
+          "-Span/2 + 44.9 mm",
+          25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Left X stop 2 rail clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 16,
+        "height": 8.1,
+        "base": [
+          "Span/2 - 53 mm",
+          -25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "join",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Right X stop 1 boss"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.2,
+        "height": 8.1,
+        "base": [
+          "Span/2 - 53 mm",
+          -25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Right X stop 1 rail clearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 16,
+        "height": 8.1,
+        "base": [
+          "Span/2 - 53 mm",
+          25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "join",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Right X stop 2 boss"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.2,
+        "height": 8.1,
+        "base": [
+          "Span/2 - 53 mm",
+          25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Left upright"
+        ],
+        "name": "Right X stop 2 rail clearance"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 70,
+        "width": 100,
+        "height": 30,
+        "center": [
+          "XPos",
+          0,
+          "Height - 60 mm"
+        ],
+        "body_name": "X-axis saddle",
+        "name": "X-axis saddle blank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.2,
+        "height": 70,
+        "base": [
+          "XPos - 35 mm",
+          -25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "X-axis saddle"
+        ],
+        "name": "X saddle rail bearing bore 1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 10.2,
+        "height": 70,
+        "base": [
+          "XPos - 35 mm",
+          25,
+          "Height - 60 mm"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "X-axis saddle"
+        ],
+        "name": "X saddle rail bearing bore 2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": 70,
+        "width": 28,
+        "height": 9,
+        "center": [
+          "XPos",
+          0,
+          "Height - 70.5 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "X-axis saddle"
+        ],
+        "name": "Stationary spindle clearance slot"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3.2,
+        "height": 21,
+        "base": [
+          "XPos -20 mm",
+          -45,
+          "Height - 66 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "X-axis saddle"
+        ],
+        "name": "X saddle tool mounting clearance 00"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3.2,
+        "height": 21,
+        "base": [
+          "XPos -20 mm",
+          45,
+          "Height - 66 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "X-axis saddle"
+        ],
+        "name": "X saddle tool mounting clearance 01"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3.2,
+        "height": 21,
+        "base": [
+          "XPos +20 mm",
+          -45,
+          "Height - 66 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "X-axis saddle"
+        ],
+        "name": "X saddle tool mounting clearance 10"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "radius": 3.2,
+        "height": 21,
+        "base": [
+          "XPos +20 mm",
+          45,
+          "Height - 66 mm"
+        ],
+        "operation": "cut",
+        "targets": [
+          "X-axis saddle"
+        ],
+        "name": "X saddle tool mounting clearance 11"
+      }
+    }
+  ]
+}

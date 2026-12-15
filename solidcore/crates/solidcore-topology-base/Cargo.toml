@@ -1,0 +1,9 @@
+[package]
+name = "solidcore-topology-base"
+description = "Typed B-rep entity IDs and stable arena storage"
+edition = "2024"
+license.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true

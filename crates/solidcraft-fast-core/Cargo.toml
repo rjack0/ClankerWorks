@@ -1,0 +1,18 @@
+[package]
+name = "solidcraft-fast-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["fast-std"]
+fast-std = []
+
+[lib]
+# Included upstream doctests import their standalone crate names.
+doctest = false
+
+[dependencies]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("serde"))'] }

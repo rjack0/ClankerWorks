@@ -1,0 +1,19 @@
+[package]
+name = "solidcraft-machines-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["runtime"]
+runtime = ["dep:solidcraft-machines-core"]
+
+[[bin]]
+name = "solidcraft-machines-worker"
+path = "src/main.rs"
+required-features = ["runtime"]
+
+[dependencies]
+solidcraft-machines-api = { workspace = true }
+solidcraft-machines-core = { workspace = true, optional = true }
+serde_json = { workspace = true }

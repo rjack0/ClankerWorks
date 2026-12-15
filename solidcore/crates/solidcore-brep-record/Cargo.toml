@@ -1,0 +1,20 @@
+[package]
+name = "solidcore-brep-record"
+description = "SolidCore portable B-rep records and structural validation"
+edition = "2024"
+license.workspace = true
+version.workspace = true
+rust-version = "1.88"
+
+[features]
+default = ["serde"]
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[lints]
+workspace = true

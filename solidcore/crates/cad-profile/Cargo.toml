@@ -1,0 +1,19 @@
+[package]
+name = "cad-profile"
+description = "Shared planar profile geometry and sketch curve calculations"
+edition = "2024"
+license.workspace = true
+version.workspace = true
+rust-version = "1.88"
+
+[features]
+default = ["serde"]
+serde = ["dep:serde", "cad-values/serde"]
+
+[dependencies]
+cad-values = { version = "0.1.0", path = "../cad-values", default-features = false }
+cad-planar = { version = "0.1.0", path = "../cad-planar" }
+serde = { version = "1", features = ["derive"], optional = true }
+
+[lints]
+workspace = true

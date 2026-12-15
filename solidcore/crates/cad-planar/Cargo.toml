@@ -1,0 +1,13 @@
+[package]
+name = "cad-planar"
+description = "Shared exact predicates and planar sketch constructions"
+edition = "2024"
+license.workspace = true
+version.workspace = true
+rust-version = "1.88"
+
+[dependencies]
+solidcore-numerics = { version = "0.1.0", path = "../solidcore-numerics" }
+
+[lints]
+workspace = true

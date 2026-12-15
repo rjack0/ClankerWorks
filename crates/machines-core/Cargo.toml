@@ -1,0 +1,15 @@
+[package]
+name = "solidcraft-machines-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+solidcore-topology-base = { path = "../../solidcore/crates/solidcore-topology-base" }
+solidcraft-machines-script = { path = "../machines-script" }
+cad-values = { path = "../../solidcore/crates/cad-values" }
+cad-profile = { path = "../../solidcore/crates/cad-profile" }
+cad-planar = { path = "../../solidcore/crates/cad-planar" }
+solidcraft-machines-doc = { path = "../machines-doc" }
+solidcraft-machines-mechanics = { workspace = true }
+serde_json = { workspace = true }

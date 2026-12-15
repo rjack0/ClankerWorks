@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Headless MCP smoke; illustrative envelopes and ideal physics, not design certification."""
+import argparse, json, math, subprocess, time
+from pathlib import Path
+
+def main():
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--cli',type=Path,required=True,help='Path to SolidCraft CLI')
+ args=parser.parse_args()
+ p=subprocess.Popen([str(args.cli),'mcp','--headless','--structured'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,bufsize=1)
+ seq=0
+ def request(method,params):
+  nonlocal seq
+  seq+=1;p.stdin.write(json.dumps({'jsonrpc':'2.0','id':seq,'method':method,'params':params})+'\n');p.stdin.flush()
+  while True:
+   line=p.stdout.readline()
+   if not line:raise RuntimeError('server ended: '+p.stderr.read())
+   r=json.loads(line)
+   if r.get('id')==seq:
+    if 'error' in r:raise RuntimeError(r['error'])
+    return r['result']
+ def call(name,args,allow_error=False):
+  t=time.perf_counter();r=request('tools/call',{'name':name,'arguments':args});elapsed=(time.perf_counter()-t)*1000
+  if r.get('isError') and not allow_error:raise RuntimeError(str(r))
+  return r.get('structuredContent',r),elapsed
+ try:
+  request('initialize',{'protocolVersion':'2025-03-26','capabilities':{},'clientInfo':{'name':'shaft-live','version':'1'}})
+  p.stdin.write(json.dumps({'jsonrpc':'2.0','method':'notifications/initialized'})+'\n');p.stdin.flush()
+  d=(4*2000*0.07**3/(3*math.pi*210e9*0.000005))**0.25*1000
+  call('execute',{'command':'parameters.add','params':{'name':'shaft_od','expression':f'{d:.15f} mm'}})
+  shaft,_=call('execute',{'command':'solid.cylinder','params':{'radius':'shaft_od/2','height':150,'body_name':'Shaft'}})
+  fid=shaft['result']['feature']; env=[]
+  for name,off,inner,z,height in [('BearingEnvelope',8,0.1,20,15),('RearBearingEnvelope',8,0.1,90,15),('HousingEnvelope',16,8.1,10,110),('GearEnvelope',20,0.1,125,20)]:
+   value,_=call('execute',{'command':'solid.cylinder','params':{'radius':f'shaft_od/2 + {off} mm','height':height,'base':[0,0,z],'operation':'new','body_name':name}})
+   call('execute',{'command':'solid.cylinder','params':{'radius':f'shaft_od/2 + {inner} mm','height':height+2,'base':[0,0,z-1],'operation':'cut','targets':[name]}})
+   env.append({'feature_id':value['result']['feature'],'body_name':name,'radial_offset_mm':off,'z_offset_mm':z,'height_mm':height,'tolerance_mm':0.0001,'bore':{'inner_radial_offset_mm':inner,'volume_tolerance_mm3':0.0001}})
+  rev,_=call('execute',{'command':'document.revision'});doc=rev['result']['document_id'];revision=rev['result']['revision']
+  inputs=[('load',2000,'newton'),('length',0.15,'metre'),('span',0.07,'metre'),('modulus',210e9,'pascal'),('limit',0.000005,'metre'),('ratio',0,'ratio')]
+  nodes=[{'id':i,'operation':{'kind':'input','value':v,'unit':u}} for i,v,u in inputs]
+  nodes += [{'id':'diameter','operation':{'kind':'supported_shaft_diameter','load':'load','length':'span','modulus':'modulus','deflection':'limit','bore_ratio':'ratio'}},{'id':'bore','operation':{'kind':'multiply_ratio','source':'diameter','ratio':'ratio'}}]
+  binding={'diameter_node':'diameter','bore_node':'bore','bore_ratio_node':'ratio','length_node':'length','analysis_span_node':'span','feature_id':fid,'body_name':'Shaft','origin_mm':[0,0,0],'bounds_tolerance_mm':0.0001,'volume_tolerance_mm3':0.0001,'envelopes':env,'supports':{'first_feature_id':env[0]['feature_id'],'second_feature_id':env[1]['feature_id'],'load_z_offset_mm':62.5,'tolerance_mm':0.001},'bearing_life':{'kind':'ball','first_dynamic_rating_n':10000,'second_dynamic_rating_n':10000,'speed_rpm':1000,'required_life_hours':100},'torsion':{'torque_nm':1,'shear_modulus_pa':80e9,'allowable_shear_pa':100e6,'max_twist_rad':0.1}}
+  record={'schema_version':1,'graph_revision':0,'nodes':nodes,'required_checks':['diameter'],'binding':binding,'verification_status':'not_run','reason':'fresh validation required'}
+  init,init_ms=call('engineering_shaft',{'action':'initialize','document':doc,'revision':revision,'record':record,'commands':[{'command':'solid.box','params':{'length':1,'width':1,'height':1,'corner':[200,0,0]}}]});init=init['result'];assert init['status']=='committed',init
+  mid=init['result_revision']
+  change,change_ms=call('engineering_shaft',{'action':'change_load','document':doc,'revision':mid,'load_node':'load','load_newton':4000,'diameter_parameter':'shaft_od'});change=change['result'];assert change['status']=='committed',change
+  failed,_=call('engineering_shaft',{'action':'change_load','document':doc,'revision':change['result_revision'],'load_node':'load','load_newton':16000,'diameter_parameter':'shaft_od'},True);assert failed.get('isError') is True or failed.get('result',{}).get('status')=='refused',failed
+  stale,_=call('engineering_shaft',{'action':'change_load','document':doc,'revision':mid,'load_node':'load','load_newton':8000,'diameter_parameter':'shaft_od'},True);assert stale.get('isError') is True or stale.get('result',{}).get('status')=='refused',stale
+  verified,verify_ms=call('engineering_shaft',{'action':'revalidate','document':doc,'revision':change['result_revision']});verified=verified['result'];assert verified['status']=='pass' and len(verified['checks'])==14 and all(c['passed'] for c in verified['checks']),verified
+  out={'status':'pass','base_revision':revision,'final_revision':change['result_revision'],'checks':len(verified['checks']),'torsion':verified.get('torsion_screen'),'bearing_life':verified.get('bearing_life_screen'),'manufacturing_status':verified['manufacturing_requirements']['status'],'initialize_ms':init_ms,'change_ms':change_ms,'revalidate_ms':verify_ms,'limits':'Ideal beam and torsion models; bounding envelopes only. No physical or manufacturing verification.'}
+  print(json.dumps(out,indent=2))
+ finally:
+  p.stdin.close();p.terminate();p.wait(timeout=10)
+if __name__=='__main__':main()
